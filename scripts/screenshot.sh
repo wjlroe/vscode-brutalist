@@ -1,15 +1,8 @@
 #!/usr/bin/env bash
-# Takes example.jpg (or example-dark.jpg with "dark") by starting VS Code
-# with this extension and a clean profile, then capturing the window with
+# Takes example.jpg and example-dark.jpg by starting VS Code with this
+# extension and a clean profile, then capturing the window with
 # playwright-cli.
 set -euo pipefail
-
-theme="Brutalist"
-image="example.jpg"
-if [[ "${1:-}" == "dark" ]]; then
-  theme="Brutalist Dark"
-  image="example-dark.jpg"
-fi
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 # Run the app binary that the `code` command uses, not `code` itself.
@@ -23,8 +16,8 @@ session=brutalist-screenshot
 # VS Code needs a short --user-data-dir path for its socket file.
 profile="$(mktemp -d -t brutalist)"
 mkdir -p "$profile/user-data/User" "$profile/extensions/brutalist"
-sed "s/\"workbench.colorTheme\": \"Brutalist\"/\"workbench.colorTheme\": \"$theme\"/" \
-  "$repo/scripts/screenshot-settings.json" >"$profile/user-data/User/settings.json"
+settings="$profile/user-data/User/settings.json"
+cp "$repo/scripts/screenshot-settings.json" "$settings"
 
 # Install the theme by copying it into the profile. With
 # --extensionDevelopmentPath, VS Code starts with Brutalist Dark and offers
@@ -60,4 +53,13 @@ pw() {
 pw attach --cdp="http://127.0.0.1:$port"
 pw resize 1000 640
 pw run-code --filename="$repo/scripts/screenshot-layout.js"
-pw screenshot --filename="$repo/$image"
+pw screenshot --filename="$repo/example.jpg"
+
+# VS Code applies a changed settings file without a restart.
+sed 's/"workbench.colorTheme": "Brutalist"/"workbench.colorTheme": "Brutalist Dark"/' \
+  "$repo/scripts/screenshot-settings.json" >"$settings"
+pw run-code "async page => {
+  await page.waitForSelector('.monaco-workbench.vs-dark[class*=\"willroe-brutalist-themes-Brutalist\"]');
+  await page.waitForTimeout(1000);
+}"
+pw screenshot --filename="$repo/example-dark.jpg"
