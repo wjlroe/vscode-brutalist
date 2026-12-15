@@ -28,6 +28,8 @@
 		"editor.rangeHighlightBackground": "#eeeee899",
 		"editorBracketMatch.background": "#fffff800",
 		"editorCursor.foreground": "#111111",
+		"editorLineNumber.foreground": "#696969",
+		"editorLineNumber.activeForeground": "#111111",
 
 		"diffEditor.insertedLineBackground": "#e9ffe9cc",
 		"diffEditor.insertedTextBackground": "#a4f4a3cc",
