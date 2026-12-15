@@ -36,3 +36,18 @@ README and show only a few of the elements that the themes style.
 
 If the change is also visible in the README images, run `scripts/screenshot.sh`
 and commit the new ones.
+
+## Releases
+
+The user publishes to the Marketplace, because it needs their login. The
+Marketplace and GitHub must have the same `.vsix` file, so build it once.
+
+1. Merge a PR that sets the new version in `package.json`, `package-lock.json`
+   and `CHANGELOG.md`.
+2. On an up-to-date `master` with no local changes, run
+   `mise exec -- npx vsce package`. Note the commit.
+3. Ask the user to install the `.vsix` file, check both themes, and publish it
+   with `mise exec -- npx vsce publish --packagePath <file>`.
+4. When the user confirms that it is published, create the GitHub release. Use
+   the version's changelog section as the notes:
+   `gh release create v<version> <file> --target <commit> --title v<version> --notes-file <notes>`
