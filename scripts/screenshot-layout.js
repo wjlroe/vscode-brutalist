@@ -11,7 +11,7 @@ async page => {
   };
 
   await page.waitForSelector('.monaco-editor .view-lines', { timeout: 30000 });
-  await page.waitForSelector('.monaco-workbench.willroe-brutalist-themes-Brutalist-color-theme-json');
+  await page.waitForSelector('.monaco-workbench[class*="willroe-brutalist-themes-Brutalist"]');
 
   // Drag the sidebar edge to VS Code's minimum sidebar width. Dragging
   // further closes the sidebar. VS Code can undo the drag while it is still
