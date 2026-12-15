@@ -4,7 +4,11 @@
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
-code_bin="/Applications/Visual Studio Code.app/Contents/MacOS/Code"
+# Run the app binary that the `code` command uses, not `code` itself.
+# `code` starts VS Code in the background and exits, so the script would not
+# have VS Code's process ID to stop it at the end.
+code_bin="$(realpath "$(command -v code)")"
+code_bin="${code_bin%/Resources/app/bin/code}/MacOS/Code"
 port=9333
 session=brutalist-screenshot
 
