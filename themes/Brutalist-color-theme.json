@@ -91,6 +91,8 @@
 		"statusBarItem.remoteForeground": "#111111",
 		"statusBarItem.prominentBackground": "#111111",
 		"statusBarItem.prominentForeground": "#fffff8",
+		"statusBarItem.prominentHoverBackground": "#fff1aa",
+		"statusBarItem.prominentHoverForeground": "#111111",
 
 		"list.activeSelectionBackground": "#fff1aa",
 		"list.activeSelectionForeground": "#111111",

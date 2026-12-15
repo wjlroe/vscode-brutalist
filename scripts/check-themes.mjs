@@ -28,6 +28,7 @@ const contrastPairs = [
   ['editor.foreground', 'editor.findMatchHighlightBackground'],
   ['statusBar.foreground', 'statusBar.background'],
   ['statusBarItem.prominentForeground', 'statusBarItem.prominentBackground'],
+  ['statusBarItem.prominentHoverForeground', 'statusBarItem.prominentHoverBackground'],
   ['list.activeSelectionForeground', 'list.activeSelectionBackground'],
   ['button.foreground', 'button.background'],
   ['button.secondaryForeground', 'button.secondaryBackground'],
