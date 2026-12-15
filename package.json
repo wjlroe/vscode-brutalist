@@ -27,5 +27,8 @@
                 "path": "./themes/Brutalist-dark-color-theme.json"
             }
         ]
+    },
+    "devDependencies": {
+        "@vscode/vsce": "4.1.1"
     }
 }
