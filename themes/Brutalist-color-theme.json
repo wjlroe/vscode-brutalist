@@ -88,6 +88,8 @@
 		"statusBar.debuggingForeground": "#111111",
 		"statusBarItem.remoteBackground": "#ddddd8",
 		"statusBarItem.remoteForeground": "#111111",
+		"statusBarItem.prominentBackground": "#111111",
+		"statusBarItem.prominentForeground": "#fffff8",
 
 		"list.activeSelectionBackground": "#fff1aa",
 		"list.activeSelectionForeground": "#111111",
