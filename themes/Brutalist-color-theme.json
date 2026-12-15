@@ -152,7 +152,7 @@
 			"scope": "invalid.illegal",
 			"settings": {
 				"fontStyle": "bold",
-				"foreground": "#db3b00"
+				"foreground": "#b53100"
 			}
 		},
 		{
@@ -528,7 +528,7 @@
 				"punctuation.definition.markdown"
 			],
 			"settings": {
-				"foreground": "#696969",
+				"foreground": "#585858",
 				"fontStyle": ""
 			}
 		},
