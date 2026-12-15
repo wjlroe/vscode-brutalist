@@ -16,7 +16,7 @@
 		"editorPane.background": "#333333",
 		"editorGutter.background": "#333333",
 		"editorStickyScroll.background": "#333333",
-		"editor.lineHighlightBackground": "#3c3c3c",
+		"editor.lineHighlightBackground": "#484848",
 		"editor.selectionBackground": "#3f3a18",
 		"editor.inactiveSelectionBackground": "#3f3a1899",
 		"editor.selectionHighlightBackground": "#44444499",
@@ -130,7 +130,7 @@
 			],
 			"settings": {
 				"fontStyle": "italic",
-				"foreground": "#a7a7a7"
+				"foreground": "#bbbbbb"
 			}
 		},
 		{
@@ -138,7 +138,7 @@
 			"scope": "comment.block.preprocessor",
 			"settings": {
 				"fontStyle": "",
-				"foreground": "#a7a7a7"
+				"foreground": "#bbbbbb"
 			}
 		},
 		{
@@ -149,7 +149,7 @@
 			],
 			"settings": {
 				"fontStyle": "",
-				"foreground": "#a7a7a7"
+				"foreground": "#bbbbbb"
 			}
 		},
 		{
@@ -157,7 +157,7 @@
 			"scope": "invalid.illegal",
 			"settings": {
 				"fontStyle": "bold",
-				"foreground": "#ff8257"
+				"foreground": "#ff9e7d"
 			}
 		},
 		{
@@ -533,7 +533,7 @@
 				"punctuation.definition.markdown"
 			],
 			"settings": {
-				"foreground": "#b3b3b3",
+				"foreground": "#bbbbbb",
 				"fontStyle": ""
 			}
 		},
