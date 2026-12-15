@@ -5,3 +5,9 @@ brutalist-theme](https://git.madhouse-project.org/algernon/brutalist-theme.el)
 (described over there as a "Low distraction, minimalistic color theme").
 
 ![Example screenshot](example.jpg)
+
+## Updating the screenshot
+
+Run `scripts/screenshot.sh`. It needs VS Code in `/Applications` and
+[playwright-cli](https://formulae.brew.sh/formula/playwright-cli). It opens the files in [samples/plan9](samples/plan9) in a
+separate VS Code window with this theme, and writes `example.jpg`.
