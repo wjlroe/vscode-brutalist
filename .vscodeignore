@@ -6,3 +6,4 @@ samples/**
 scripts/**
 .github/**
 .playwright-cli/**
+AGENTS.md
