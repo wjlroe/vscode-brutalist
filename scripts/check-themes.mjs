@@ -11,13 +11,12 @@ const themeFiles = ['themes/Brutalist-color-theme.json', 'themes/Brutalist-dark-
 // WCAG AA ratio for normal text.
 const minContrast = 4.5;
 
-// [text colour, background colour] pairs to check. A name is either a
-// workbench colour key or `token:<scope>` for a token colour.
+// Every token colour is checked on these backgrounds.
+const codeBackgrounds = ['editor.background', 'editor.lineHighlightBackground', 'editor.selectionBackground'];
+
+// Other [text colour, background colour] pairs to check.
 const contrastPairs = [
   ['editor.foreground', 'editor.background'],
-  ['token:comment', 'editor.background'],
-  ['token:string', 'editor.background'],
-  ['token:invalid.illegal', 'editor.background'],
   ['editorLineNumber.foreground', 'editor.background'],
   ['editorLineNumber.activeForeground', 'editor.lineHighlightBackground'],
   ['editor.foreground', 'editor.lineHighlightBackground'],
@@ -57,12 +56,6 @@ const contrast = (a, b) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-const tokenColour = (theme, scope) =>
-  theme.tokenColors.find(rule => [rule.scope].flat().includes(scope) && rule.settings.foreground)?.settings
-    .foreground;
-
-const colour = (theme, name) =>
-  name.startsWith('token:') ? tokenColour(theme, name.slice(6)) : theme.colors[name];
 
 const known = new Set((await (await fetch(knownColoursUrl)).json()).colors);
 const problems = [];
@@ -88,10 +81,17 @@ for (const file of themeFiles) {
     if (!hexColour.test(value)) problems.push(`${file}: "${name}" has value "${value}", not a hex colour`);
   }
 
+  const tokenPairs = theme.tokenColors
+    .filter(rule => rule.settings.foreground)
+    .flatMap(rule => codeBackgrounds.map(back => [rule.name, rule.settings.foreground, back]));
+  const pairs = [
+    ...contrastPairs.map(([textName, back]) => [textName, theme.colors[textName], back]),
+    ...tokenPairs,
+  ];
+
   const background = toRgba(theme.colors['editor.background']);
-  for (const [textName, backgroundName] of contrastPairs) {
-    const text = colour(theme, textName);
-    const back = colour(theme, backgroundName);
+  for (const [textName, text, backgroundName] of pairs) {
+    const back = theme.colors[backgroundName];
     // Pairs this theme does not set use VS Code's defaults, so skip them.
     if (!text || !back) continue;
     const backRgb = blend(toRgba(back), background);
