@@ -2,7 +2,7 @@
 
 All notable changes to the "brutalist" extension will be documented in this file.
 
-## Unreleased
+## 1.0.0
 
 - Match both themes more closely to upstream. The sidebar, tabs, status bar,
   selection and search highlights now use the theme's colours instead of VS
