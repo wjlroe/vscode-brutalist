@@ -8,14 +8,17 @@ const knownColoursUrl = `https://raw.githubusercontent.com/microsoft/vscode/${vs
 
 const themeFiles = ['themes/Brutalist-color-theme.json', 'themes/Brutalist-dark-color-theme.json'];
 
-// WCAG AA ratio for normal text.
+// WCAG AA ratios for normal text, and for icons and other non-text parts.
 const minContrast = 4.5;
+const minIconContrast = 3;
 
 // Every token colour is checked on these backgrounds.
 const codeBackgrounds = ['editor.background', 'editor.lineHighlightBackground', 'editor.selectionBackground'];
 
-// Other [text colour, background colour] pairs to check.
+// Other [text colour, background colour, minimum] pairs to check. The
+// minimum is minContrast unless given.
 const contrastPairs = [
+  ['activityBar.inactiveForeground', 'activityBar.background', minIconContrast],
   ['editor.foreground', 'editor.background'],
   ['editorLineNumber.foreground', 'editor.background'],
   ['editorLineNumber.activeForeground', 'editor.lineHighlightBackground'],
@@ -86,20 +89,20 @@ for (const file of themeFiles) {
     .filter(rule => rule.settings.foreground)
     .flatMap(rule => codeBackgrounds.map(back => [rule.name, rule.settings.foreground, back]));
   const pairs = [
-    ...contrastPairs.map(([textName, back]) => [textName, theme.colors[textName], back]),
+    ...contrastPairs.map(([textName, back, min]) => [textName, theme.colors[textName], back, min]),
     ...tokenPairs,
   ];
 
   const background = toRgba(theme.colors['editor.background']);
-  for (const [textName, text, backgroundName] of pairs) {
+  for (const [textName, text, backgroundName, min = minContrast] of pairs) {
     const back = theme.colors[backgroundName];
     // Pairs this theme does not set use VS Code's defaults, so skip them.
     if (!text || !back) continue;
     const backRgb = blend(toRgba(back), background);
     const ratio = contrast(blend(toRgba(text), backRgb), backRgb);
-    if (ratio < minContrast) {
+    if (ratio < min) {
       problems.push(
-        `${file}: ${textName} (${text}) on ${backgroundName} (${back}) has contrast ${ratio.toFixed(2)}, below ${minContrast}`,
+        `${file}: ${textName} (${text}) on ${backgroundName} (${back}) has contrast ${ratio.toFixed(2)}, below ${min}`,
       );
     }
   }

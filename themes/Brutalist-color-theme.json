@@ -58,6 +58,7 @@
 		"titleBar.border": "#ddddd8",
 		"activityBar.background": "#fffff8",
 		"activityBar.foreground": "#111111",
+		"activityBar.inactiveForeground": "#696969",
 		"activityBar.border": "#ddddd8",
 		"activityBarBadge.background": "#111111",
 		"activityBarBadge.foreground": "#fffff8",
